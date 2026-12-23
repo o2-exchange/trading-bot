@@ -1,0 +1,10 @@
+# Cloudflare static assets headers. Same as docker/nginx.conf.
+# HTML uses the Cloudflare default (max-age=0, must-revalidate).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+
+# Hashed Vite assets never change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

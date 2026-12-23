@@ -1,0 +1,17 @@
+// Cloudflare Worker (static assets only) for bot.o2.app.
+// Workers Builds deploys this on push to `master` (`npx wrangler deploy`).
+{
+  "name": "o2-bot",
+  "compatibility_date": "2026-12-01",
+  // Production serves only on its Custom Domain, attached by hand in the
+  // Cloudflare dashboard at cutover. Do not add routes here.
+  "workers_dev": false,
+  // PR Preview URLs on *.workers.dev. The account-wide Cloudflare Access app
+  // for preview Workers gates them.
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    // Same as the nginx `try_files $uri $uri/ /index.html` fallback.
+    "not_found_handling": "single-page-application"
+  }
+}
